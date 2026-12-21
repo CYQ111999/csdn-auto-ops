@@ -1,0 +1,16 @@
+# 账号私有配置与登录态 —— 绝不提交
+config.local.json
+state/
+*.log
+browser-profile/
+*.json.bak
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 临时
+tmp/
+*.tmp
