@@ -1,0 +1,40 @@
+name: bootstrap skill files
+
+on:
+  push:
+    branches: [main]
+    paths: [bootstrap.json, .github/workflows/bootstrap.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode payload into files
+        run: |
+          node -e '
+          const fs = require("fs"), path = require("path");
+          const payload = JSON.parse(fs.readFileSync("bootstrap.json", "utf8"));
+          for (const [file, b64] of Object.entries(payload.files)) {
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, Buffer.from(b64, "base64"));
+          }
+          console.log("materialized " + Object.keys(payload.files).length + " files");
+          '
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: bootstrap skill files from payload" || echo "nothing to commit"
+          git push
+      - name: Clean bootstrap artifacts
+        run: |
+          git rm -f bootstrap.json .github/workflows/bootstrap.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: remove bootstrap artifacts" || echo "nothing to commit"
+          git push
