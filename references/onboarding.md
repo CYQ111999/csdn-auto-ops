@@ -1,36 +1,38 @@
-# 首轮对话：6 个问题（别人文章方向不同，必须问）
+# 一次性配置（只问一次，之后零管理）
 
-> 只在 `config.local.json` 不存在时执行。**问完之前不打开浏览器、不发任何请求。**
-> 一次问完 6 个，不要分多轮。用户答不上来的给默认值并说明可后改。
+> 目标：用户给完这些信息后再也不用管账号。所以这一轮要问全，不要分多轮挤牙膏。
 
-## 问题清单
+## 必问清单
 
-| # | 问什么 | 为什么需要 | 默认值 |
+| # | 问题 | 用途 | 落到哪里 |
 |---|---|---|---|
-| 1 | 你的 CSDN 用户名 / 主页 URL？（`blog.csdn.net/<用户名>`） | 拼文章链接、判断自己文章、拉粉丝列表 | 必填 |
-| 2 | 你的文章方向是什么？具体技术栈 + 受众（如「Java 后端 + Spring Cloud + MySQL，面向 1-3 年面试」） | 决定选题、标签池、标题公式、专栏归属 | 必填 |
-| 3 | 你有哪些专栏？每个专栏放什么方向？（没有就报「无」，skill 会指导新建） | 发文必须归对专栏，漏归属事后补不回来 | 必填 |
-| 4 | 每周发几篇、什么时段？（默认每天 1 篇，20:00） | 排期 + 额度判断 | 1 篇/天，20:00 |
-| 5 | 三连私信要回哪些文章链接？（给 2-4 个你自己的 CSDN 文章 URL，只放站内） | `dm-reply.mjs` 的回复内容 | 必填（若不开此功能可填「不开启」） |
-| 6 | 本机路径：工作数据目录 / Chrome 路径 / 浏览器 profile 目录？ | 脚本落盘与 CDP 启动 | 必填 |
+| 1 | CSDN 用户名 + 密码 | 首次登录；登录后靠 profile 会话，密码加密存 vault | `config.local.json` / `private/vault.bin` |
+| 2 | 创作方向 + 受众（如「Go 后端 + 高并发，面向 1-3 年」） | 题材权重与写作 brief | `profile.niche` / `profile.audience` |
+| 3 | 题材 → 专栏映射（如「Go并发→后端实战」「MySQL→数据库」） | agent 自动建专栏、自动归类 | `profile.topic_columns` |
+| 4 | 标签池（5-10 个） | 发文标签与学习权重 | `profile.tags` |
+| 5 | 三连私信回复链接（2-4 个自己的站内文章） | 自动回链 | `links`（非 `blog.csdn.net` 自动过滤） |
+| 6 | 本机路径：Chrome 路径 / profile 目录 / 数据目录 | 启动 CDP 常驻浏览器 | `paths.*` |
+| 7 | 每天写几篇 / 什么时段（默认 1 篇 20:00） | automation 排期 | `profile.publish_hour` |
 
-## 收口动作
+密码处理：只在 `--profile` JSON 里传一次，`onboard.mjs` 立即写入加密 vault 并从进程内存消失。**不要回显密码，不要写进任何日志。**
 
-把答案拼成 JSON，调用：
+## 收口
 
 ```bash
 node scripts/onboard.mjs --profile '{
-  "username":"...","nickname":"...","niche":"...","columns":[...],
-  "tags":[...],"publish_time":"20:00","daily_quota":1,"dm_daily_limit":5,
+  "username":"...", "password":"...", "niche":"...", "audience":"...",
+  "topic_columns":{"题材A":"专栏A","题材B":"专栏B"},
+  "columns":["专栏A","专栏B"], "tags":["go","后端","高并发"],
   "links":["https://blog.csdn.net/.../article/details/..."],
-  "data_dir":"D:/...","chrome_path":"D:/...","user_data_dir":"D:/..."
+  "data_dir":"D:/...", "chrome_path":"D:/...", "user_data_dir":"D:/...",
+  "publish_hour":20
 }'
 ```
 
-看到末行 `RESULT=ONBOARD ok=1` 即完成。之后**不再重复问**。
+`RESULT=ONBOARD ok=1` → 配置完成。随后跑 `node scripts/doctor.mjs` 与 `node scripts/auth.mjs --yes` 验证登录。
 
 ## 校验
 
-- `links` 必须是 `https://blog.csdn.net/` 开头，其他域名会被 onboard.mjs 自动过滤掉（防营销导流）。
-- `columns` 里写的是**账号里真实存在的专栏名**，不是你想要的栏目名。不确定就先去 `mp.csdn.net/mp_blog/manage/column` 看一眼。
-- `niche` 决定后续所有策略；写「什么都发」等于没配，skill 会提示细化。
+- 链接白名单：非 `https://blog.csdn.net/` 自动过滤。
+- `topic_columns` 的键要能被 `brain.mjs` 采样到；写「什么都发」等于没配。
+- 密码可选：用户不愿给密码时，只扫码登录也行，但会话过期后需要人工介入一次。

@@ -1,25 +1,31 @@
 {
-  "_warning": "示例文件。复制为 config.local.json 后填入自己的值。config.local.json 已 gitignore，绝不外传。",
+  "_warning": "示例文件。复制为 config.local.json 后填自己的值。config.local.json 已 gitignore。密码不写这里，用 vault.mjs set 或 onboard.mjs 的 password 字段。",
   "profile": {
     "onboarded": true,
     "username": "你的CSDN用户名",
     "nickname": "你的博客昵称",
-    "niche": "例：Java 后端 + Spring Cloud + MySQL；或 Python 数据分析 + 爬虫；或 前端 React + 工程化",
-    "columns": ["专栏A", "专栏B"],
-    "tags": ["java", "后端", "springboot", "mysql", "面试"],
-    "publish_time": "20:00",
-    "daily_quota": 1,
-    "dm_daily_limit": 5,
+    "niche": "例：Go 后端 + 高并发 + MySQL；或 Python 数据分析 + 爬虫；或 前端 React + 工程化",
+    "audience": "例：1-3 年后端开发者，备战面试",
+    "topic_columns": {
+      "Go并发": "后端实战",
+      "MySQL调优": "数据库笔记"
+    },
+    "columns": ["后端实战", "数据库笔记"],
+    "tags": ["go", "后端", "高并发", "mysql", "面试"],
     "style": "技术实战 + 踩坑复盘，口语化，给可运行代码",
-    "voice": "咱/你 对话感，禁止 AI 腔"
+    "voice": "咱/你 对话感，禁止 AI 腔",
+    "publish_hour": 20,
+    "daily_quota": 1,
+    "dm_daily_limit": 5
   },
   "links": [
     "https://blog.csdn.net/你的用户名/article/details/文章ID1",
-    "https://blog.csdn.net/你的用户名/article/details/文章ID2",
-    "https://blog.csdn.net/你的用户名/article/details/文章ID3"
+    "https://blog.csdn.net/你的用户名/article/details/文章ID2"
   ],
   "paths": {
     "data_dir": "D:/你的工作目录/CSDN运营数据",
+    "memory_dir": "D:/你的工作目录/CSDN运营数据/memory",
+    "drafts_dir": "D:/你的工作目录/CSDN运营数据/drafts",
     "chrome_path": "D:/chrome-win64/chrome.exe",
     "user_data_dir": "D:/你的工作目录/browser-profile/csdn"
   }

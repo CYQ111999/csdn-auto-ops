@@ -1,5 +1,12 @@
-# 账号私有配置与登录态 —— 绝不提交
+# 账号凭据与私有配置 —— 绝不提交
 config.local.json
+private/
+*.key
+vault.bin
+
+# 学习记忆与运营数据（含真实文章数据）
+memory/
+data/
 state/
 *.log
 browser-profile/
