@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 功能分支 / 认领
+    url: https://github.com/CYQ111999/csdn-auto-ops/blob/main/ROADMAP.md
+    about: 先认领功能分支，避免重复 PR
+  - name: 邀请贡献 / 角色
+    url: https://github.com/CYQ111999/csdn-auto-ops/blob/main/COMMUNITY.md
+    about: Advisor / Reviewer / Feature Owner 三种参与方式
+  - name: 安全漏洞（勿公开）
+    url: https://github.com/CYQ111999/csdn-auto-ops/security/advisories/new
+    about: 私下报告，不要开公开 Issue

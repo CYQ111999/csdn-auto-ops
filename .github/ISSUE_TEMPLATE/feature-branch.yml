@@ -1,0 +1,50 @@
+name: 功能分支提案 / 认领
+description: 提案新功能分支，或认领 ROADMAP 中已有的分支
+title: "[分支] "
+labels: ["feature-branch"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先读 [ROADMAP.md](https://github.com/CYQ111999/csdn-auto-ops/blob/main/ROADMAP.md)。
+        认领已有分支请在正文写 `/claim @你的用户名` + 分支名。
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 类型
+      options:
+        - 认领已有分支
+        - 提案新分支
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: 分支名
+      placeholder: "feat/ab-title"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 交付范围
+      description: 做什么、不做什么
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 如何判断完成
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 难度
+      options: [低, 中, 高]
+  - type: input
+    id: eta
+    attributes:
+      label: 预计交付
+      placeholder: "例：3 天内"
