@@ -4,6 +4,19 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-23
+
+### Added
+- 上架 SkillHub 元数据：`slug`、`displayName`、`version`、`summary`、`description_zh/en`、`tags`、`license`、`homepage`、`author`、`examples_zh/en`，通过 `skillhub publish --dry-run` 预检。
+- 中文宣传首屏强化：SkillHub 一键安装入口、30 秒部署、亮点与边界对照。
+- `scripts/start-chrome.mjs`：跨平台启动常驻 Chrome（CDP 9222）的统一入口，路径读取 `config.local.json` 或环境变量。
+- 已提交 SkillHub 发布试审（`csdn-auto-ops@0.3.0`）；README 增加 SkillHub 徽章与 `skillhub install csdn-auto-ops` 安装指引。
+
+### Verified
+- `node --check` 全部脚本通过（Node 22）。
+- SkillHub CLI `publish --dry-run` 通过：`csdn-auto-ops@0.3.0`。
+
+
 - 社区层：`ROADMAP.md` 可认领功能分支、`COMMUNITY.md` 邀请机制、Issue/PR 模板
 - 宣传层：banner、SHOWCASE、首屏对比表
 
@@ -37,4 +50,5 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - 写文由宿主 AI 按 brief 生成，非脚本硬编码
 - 遇验证码需人工处理；不自动过码、不刷量
 
+[0.3.0]: https://github.com/CYQ111999/csdn-auto-ops/releases/tag/v0.3.0
 [0.2.0]: https://github.com/CYQ111999/csdn-auto-ops/releases/tag/v0.2.0

@@ -1,8 +1,22 @@
 ---
 name: csdn-auto-ops
-description: 自主经营 CSDN 账号的 Agent。用户只配置一次账号凭据与创作方向，之后 agent 自动写文、发文、建专栏归类、按热度投流量券、抓数据并自我学习优化策略，人不再管理。当用户要求「帮我运营 CSDN / 自动发文 / 别管账号了 / 让 AI 自己经营博客」时使用。
-whenToUse: 需要 agent 长期自主经营 CSDN 账号——自动写文、自动发文、自动建专栏归类、按热度投券、三连私信回链、数据驱动自学习。纯选题聊天不需要。
+slug: csdn-auto-ops
+displayName: "CSDN 自主经营 Agent"
+display_name: "CSDN 自主经营 Agent"
+display_name_en: "CSDN Auto Ops Agent"
+version: 0.3.0
+summary: "配置一次账号与创作方向，之后 AI 自己选题、写文、发文、建专栏归类、按热度投流量券、抓数据并优化策略，零第三方依赖。"
+description: "自主经营 CSDN 账号的 Agent 技能。用户只配置一次账号凭据与创作方向，之后 Agent 自动按学习权重选题、写文、发文、自动建专栏归类、按热度投流量券、抓取真实数据并自我学习优化策略；所有写操作默认 dry-run，凭据用 AES-256-GCM 加密存在本机 vault，遇验证码停下让用户处理。当用户说「帮我运营 CSDN / 自动发文 / 让 AI 自己经营博客 / 管我的 CSDN 账号」时使用。"
+description_zh: "配置一次后 AI 自主经营 CSDN 账号：自动选题、写文、发文、建专栏归类、按热度投券、抓数据并自学习优化策略。"
+description_en: "An autonomous agent for your CSDN blog: configure credentials and niche once, then it picks topics, writes and publishes posts, organizes columns, promotes by real performance and improves its own strategy."
+tags: [csdn, blog, automation, agent, content, publishing, 运营, 自媒体]
+license: MIT
+homepage: "https://github.com/CYQ111999/csdn-auto-ops"
+author: "陈弈全"
+whenToUse: "需要 agent 长期自主经营 CSDN 账号——自动写文、自动发文、自动建专栏归类、按热度投券、三连私信回链、数据驱动自学习。纯选题聊天不需要。"
 user-invocable: true
+examples_zh: ["用 csdn-auto-ops 帮我打理 CSDN 账号", "帮我自动排这周的 CSDN 发文并发布", "看看我的 CSDN 账号最近数据，下一篇该写什么"]
+examples_en: ["Run my CSDN account with csdn-auto-ops", "Plan and publish this week's CSDN posts automatically", "Review my recent CSDN stats and suggest the next topic"]
 agent_created: true
 ---
 

@@ -6,7 +6,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](https://nodejs.org/)
-[![Release](https://img.shields.io/badge/release-v0.2.0-blue.svg)](https://github.com/CYQ111999/csdn-auto-ops/releases)
+[![Release](https://img.shields.io/badge/release-v0.3.0-blue.svg)](https://github.com/CYQ111999/csdn-auto-ops/releases)
+[![SkillHub](https://img.shields.io/badge/SkillHub-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-6366f1?style=flat-square)](https://skillhub.cn/skills/csdn-auto-ops)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#一键部署)
 [![Stars](https://img.shields.io/github/stars/CYQ111999/csdn-auto-ops?style=social)](https://github.com/CYQ111999/csdn-auto-ops/stargazers)
@@ -76,6 +77,12 @@ cd csdn-auto-ops
 # macOS / Linux / Git Bash: bash install/install.sh
 ```
 
+**SkillHub / WorkBuddy 市场**：在 WorkBuddy 技能市场搜索「CSDN 自主经营 Agent」，或一行命令安装：
+
+```bash
+skillhub install csdn-auto-ops --dir ~/.workbuddy/skills/
+```
+
 在 WorkBuddy / Claude Code 里：
 
 > 用 csdn-auto-ops 帮我打理 CSDN 账号
@@ -83,6 +90,12 @@ cd csdn-auto-ops
 Agent 一次性问清账号 / 方向 / 专栏映射 / 链接 / 路径，答完写私有配置。**之后不再问你任何问题。**
 
 启动常驻 Chrome（首次扫码登录），设置每天定时任务（详见 `references/automation.md`）。从那天起，账号自己经营。
+
+启动 Chrome 的统一入口（Windows / macOS / Linux 通用，读取 `config.local.json` 的 `paths.chrome_path`）：
+
+```bash
+node scripts/start-chrome.mjs
+```
 
 ## 安全与边界
 
